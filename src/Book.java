@@ -1,25 +1,26 @@
-public class Book {
-    private String title;
-    private String author;
-    private String isbn;
-    private boolean available;
+public class Book extends LibraryItem implements Comparable<Book> {
+    private int pages;
 
-    public Book(String title, String author, String isbn, boolean available) {
-        this.title = title;
-        this.author = author;
-        this.isbn = isbn;
-        this.available = available;
+    public Book(String title, String author, String isbn, boolean available, int pages) {
+        super(title, author, isbn, available);
+        setPages(pages);
     }
 
-    public String getTitle() { return title; }
-    public boolean isAvailable() { return available; }
+    public int getPages() { return pages; }
 
-    public void setAvailable(boolean available) {
-        this.available = available;
+    public void setPages(int pages) {
+        if (pages <= 0) throw new IllegalArgumentException("Pages must be > 0");
+        this.pages = pages;
     }
 
-    public void printInfo() {
-        System.out.println(title + " | " + author +
-                " | " + isbn + " | Available: " + available);
+    @Override
+    public String printDetails() {
+        return "BOOK -> " + toString() + " | Pages: " + pages;
+    }
+
+    @Override
+    public int compareTo(Book other) {
+        return this.getTitle().compareToIgnoreCase(other.getTitle());
     }
 }
+
